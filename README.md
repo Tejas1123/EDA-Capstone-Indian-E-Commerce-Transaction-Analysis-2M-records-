@@ -2,50 +2,105 @@
 
 ## Project Overview
 
-E-Commerce EDA Capstone
-Exploratory data analysis of e-commerce transactions for 2022–2024, covering data quality, returns, delivery performance, payment methods, regional performance, product categories, customer segments, seasonality and anomalies.
-Project overview
-The merged notebook contains the team’s analysis and saved outputs. Its base cleaning pipeline reports 2,030,000 input rows, 30,000 exact duplicates removed, 2,000,000 retained rows, 33 output columns and 11 of 11 listed validation checks passed. These checks do not establish that every business field is valid.
-Repository layout
-Path
-Purpose
-notebooks/capstone-eda.ipynb
-Original merged notebook, renamed to match the submission checklist
-data/
-Local dataset instructions; large CSVs excluded
-scripts/data_cleaning.py
-Modular command-line base cleaning pipeline
-scripts/export_visualizations.py
-Extract saved notebook PNG charts
-reports/
-PDF reports and data-quality CSVs
-visualizations/
-Standalone charts grouped by analysis section
-tests/
-Deterministic smoke tests
+This project focuses on **Exploratory Data Analysis (EDA) of Indian E-Commerce Transactions** containing approximately 2 million transaction records from 2022 to 2024.
 
-Setup and reproduction
-Use Python 3.10+ (3.12 recommended) from the repository root.
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux / WSL: source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/data_cleaning.py
-python -m unittest discover -s tests
-python scripts/export_visualizations.py
-Place the authorized raw CSV at data/ecommerce-transactions-raw.csv first. The script writes the cleaned dataset and new audit CSVs to the local data directory without replacing the checked-in historical reports. Use --help to set input/output paths. No random sampling is used in the cleaning script; its tests use fixed data.
-The original merged notebook uses multiple contributor data sources, Colab-specific paths and a Windows-specific path in historical cells. Update those paths before executing. The cleaning script covers the base pipeline, not all contributor-specific alternatives. Default parsing reproduces the notebook's mixed/day-first behavior; --iso-first is an alternative requiring fresh analysis and reports. Full-dataset execution of the new script is not established.
-Reports
-Data Cleaning Report (3 pages)
-Exploratory Data Analysis Report (6 pages)
-Executive Summary (1 page)
-Cleaning log, missing values, outliers, validation checks.
-Selected saved results
-Overall return rate: 15.03%; state vs return chi-square p-value 0.3084 (not significant at 5%).
-Maharashtra leads Section D gross revenue at 15.03%; Maharashtra and Delhi together account for 27.04% (not the assignment's suggested 52%).
-Estimated gross annual COD handling savings: Rs. 8.35–16.69 lakh if 20% of eligible COD transactions shift to UPI under the stated Rs. 50–100 cost assumption. Net savings are not verified.
-Annual revenue in Section G is approximately flat: -0.17% in 2023 and +0.34% in 2024.
-Limitations and submission status
-The saved notebook outputs were not independently rerun for the reports. Sections B/H contain inconsistent dataset references and saved commentary; delivery and return-duration metrics require reconciliation. Section D uses separate cleaning, E excludes the fixed GST multiplier, and F uses a contributor workflow with raw-data ancestry. Do not combine their metrics into one verified KPI. Dates, tax and refunds require further checks. D6 (opportunity states) and G5 (return seasonality) are marked pending in the notebook. The cleaned CSV was reported exported at 477.92 MB but is not included here; obtain it from the authorized dataset source or recreate locally.
-The project is an academic team capstone; contributor credit should be finalized by the team. No dataset license or public redistribution permission is assumed.
+The objective is to analyze business performance, customer purchasing behavior, payment preferences, product returns, delivery performance, regional sales, and seasonal trends. The project uses Python-based data analysis and statistical techniques to extract meaningful insights and provide data-driven business recommendations.
 
+## Dataset Information
+
+- **Dataset:** Indian E-Commerce Transactions
+- **Time Period:** 2022–2024
+- **Raw Records:** 2,030,000
+- **Cleaned Records:** 2,000,000
+- **Columns:** 30 raw columns (33 columns in the cleaned export)
+- **Product Categories:** 8
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- SciPy
+- Jupyter Notebook / Google Colab
+
+## Project Workflow
+
+### 1. Data Cleaning and Preprocessing
+- Removed 30,000 duplicate records.
+- Handled missing values in important columns.
+- Standardized date formats and categorical values.
+- Handled invalid discounts and incorrect product prices.
+- Identified and flagged data quality issues.
+- Performed validation checks before exporting cleaned data.
+
+### 2. Exploratory Data Analysis
+
+The project covers eight major analytical areas:
+
+| Section | Analysis |
+|---|---|
+| A | Return Analysis |
+| B | Delivery Performance |
+| C | Payment Mode Analysis |
+| D | Regional Performance |
+| E | Product Category Performance |
+| F | Customer Segmentation & Lifetime Value |
+| G | Time Series & Seasonality |
+| H | Outliers & Data Anomalies |
+
+### 3. Statistical Analysis
+- Descriptive statistics
+- Correlation analysis
+- Chi-square hypothesis testing
+- GroupBy and aggregation
+- Cross-tabulation
+- Trend and comparative analysis
+
+## Key Business Insights
+
+1. **Return Analysis:** Overall return rate is 15.03%. Electronics has the highest category return rate at 15.15%.
+
+2. **Delivery Performance:** Delivery duration and on-time delivery metrics require further validation due to date inconsistencies.
+
+3. **Payment Analysis:** COD leads known payment modes with 16.71%, while UPI accounts for 16.68%.
+
+4. **Regional Analysis:** Maharashtra contributes approximately ₹184.95 crore in gross transaction value. Maharashtra and Delhi together account for 27.04% of regional revenue.
+
+5. **Category Analysis:** Clothing leads category revenue contribution at 12.54%, while revenue is distributed relatively evenly across all eight categories.
+
+6. **Customer Segmentation:** Basic, Standard, and Premium customers show relatively similar average order values.
+
+7. **Seasonality:** Annual gross transaction value remains broadly stable across 2022, 2023, and 2024.
+
+8. **Data Anomalies:** Identified 10,003 records with negative shipping costs, requiring further investigation.
+
+## Business Recommendations
+
+- Conduct a controlled COD-to-UPI migration pilot to evaluate potential payment handling cost savings.
+- Investigate negative GST and shipping cost records.
+- Improve delivery data quality and validate date conversions.
+- Analyze product return reasons to identify improvement opportunities.
+- Explore targeted marketing opportunities in lower-volume states.
+- Monitor customer retention and repeat purchasing behavior.
+
+## Project Reports
+
+This repository includes the following project documentation:
+
+- `01_data_cleaning_report.pdf` – Data cleaning process, validation, and data quality findings.
+- `02_eda_report.pdf` – Detailed exploratory analysis and business insights.
+- `03_executive_summary.pdf` – Management summary and business recommendations.
+- `capstone_eda_detailed_observations.ipynb` – Detailed Python analysis notebook.
+
+## Conclusion
+
+This project demonstrates how Python and Exploratory Data Analysis can transform large e-commerce datasets into meaningful business insights. By analyzing 2 million transactions, the project identifies patterns in customer behavior, payment preferences, product returns, regional performance, and operational data quality.
+
+The findings provide actionable recommendations to support business decision-making and improve operational efficiency.
+
+---
+
+**Project Type:** Data Analytics | Exploratory Data Analysis (EDA)  
+**Domain:** Indian E-Commerce  
+**Tools:** Python, Pandas, NumPy, Matplotlib, SciPy
